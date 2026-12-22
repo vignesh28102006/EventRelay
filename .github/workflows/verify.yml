@@ -1,0 +1,30 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPERATOR_PASSWORD: disposable-test-account
+      SIGNING_KEY: disposable-test-signature-only-12345678
+      DB_PASSWORD: disposable-test-db
+      DISPOSABLE_STACK: "yes"
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose build api
+      - run: docker compose up -d --pull missing
+      - run: pip install requests selenium
+      - run: curl -fsS --retry 45 --retry-delay 2 --retry-all-errors http://127.0.0.1:18080/login >/dev/null
+      - run: python -u tests/system.py
+      - run: |
+          if test -f tests/browser.py; then python tests/browser.py; fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: evidence
+          path: |
+            results.json
+            console.png
+      - if: failure()
+        run: docker compose logs --tail 60 api worker1 worker2 kafka receiver
