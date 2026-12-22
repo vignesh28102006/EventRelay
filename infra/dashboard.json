@@ -1,0 +1,96 @@
+{
+  "title": "EventRelay delivery",
+  "uid": "eventrelay",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Attempts per second",
+      "type": "timeseries",
+      "gridPos": {
+        "w": 12,
+        "h": 9,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay"
+      },
+      "targets": [
+        {
+          "expr": "sum by(result) (rate(relay_delivery_seconds_count[1m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Mean response time (ms)",
+      "type": "timeseries",
+      "gridPos": {
+        "w": 12,
+        "h": 9,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay"
+      },
+      "targets": [
+        {
+          "expr": "1000 * sum by(subscriber) (rate(relay_delivery_seconds_sum[1m])) / sum by(subscriber) (rate(relay_delivery_seconds_count[1m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Rate deferrals per second",
+      "type": "timeseries",
+      "gridPos": {
+        "w": 12,
+        "h": 9,
+        "x": 0,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(relay_throttled_total[1m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Process availability",
+      "type": "timeseries",
+      "gridPos": {
+        "w": 12,
+        "h": 9,
+        "x": 12,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay"
+      },
+      "targets": [
+        {
+          "expr": "up{job=\"eventrelay\"}",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
