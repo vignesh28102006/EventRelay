@@ -20,3 +20,7 @@ A successful publish means the database committed the event and its outbox entry
 ## Follow-up
 
 Per-tenant credentials, key rotation, retention, backup testing, managed Kafka replication, public TLS ingress and capacity tests across hosts are outside this single-host portfolio release.
+
+## Release review
+
+Completed December 22. The [first run](https://github.com/vignesh28102006/EventRelay/actions/runs/51104648068) exercised signed delivery, retries, replay, crash recovery and load. The [second run](https://github.com/vignesh28102006/EventRelay/actions/runs/51105223816) repeated those checks and verified the browser console, monitoring and Kubernetes rendering. See [measured results](docs/experiments.md).

@@ -1,0 +1,29 @@
+{
+  "events": 1000,
+  "deliveries": 2000,
+  "clients": 8,
+  "publish_p95_ms": 138.21,
+  "publish_per_second": 108.04,
+  "batch_seconds": 15.42,
+  "deliveries_per_second": 129.71,
+  "batch_duplicate_receipts": 0,
+  "recovery_seconds_including_worker_start": 7.57,
+  "recovery_trace": [
+    {
+      "id": 14,
+      "delivery_id": "b1d88b8e-047c-4d31-9b62-942c400fdf17",
+      "worker": "d2a399dcffb3",
+      "outcome": "LEASE_RECOVERED",
+      "elapsed_ms": 0,
+      "recorded": "2026-12-22T16:08:45.678+00:00"
+    },
+    {
+      "id": 15,
+      "delivery_id": "b1d88b8e-047c-4d31-9b62-942c400fdf17",
+      "worker": "d2a399dcffb3",
+      "outcome": "HTTP_204",
+      "elapsed_ms": 69,
+      "recorded": "2026-12-22T16:08:46.541+00:00"
+    }
+  ]
+}
