@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventRelay · Delivery console</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><nav>
+  <div class="logo"><svg viewBox="0 0 34 34" width="32" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#633ae1"/><path d="M7 10h11l8 7-8 7H7l8-7Z" fill="#fff"/><path d="m7 10 8 7-8 7" stroke="#633ae1" fill="none" stroke-width="3"/></svg>EventRelay</div>
+  <span class="badge">Sandbox</span><span id="status">Connecting</span><a href="/logout">Sign out</a>
+</nav></header>
+<main>
+  <h1>Delivery console</h1>
+  <p class="sub">Publish a sample invoice event and follow each webhook to its destination.</p>
+  <div id="stats">
+    <section><small>Events received</small><b id="events">—</b></section>
+    <section><small>Delivered</small><b id="sent">—</b></section>
+    <section><small>In flight</small><b id="active">—</b></section>
+    <section><small>Dead letters</small><b id="dead">—</b></section>
+  </div>
+  <form>
+    <label>Event topic<select id="topic"><option>invoice.paid</option><option>invoice.issued</option></select></label>
+    <label>Subscriber response<select id="mode">
+      <option value="ok">Accept immediately</option><option value="flaky">Fail twice, then accept</option>
+      <option value="slow">Delay first response</option><option value="outage">Recover after five failures</option>
+      <option value="reject">Reject permanently</option></select></label>
+    <button id="send" disabled>Publish event ↗</button>
+  </form>
+  <p id="notice" role="status"></p>
+  <div class="grid">
+    <section class="panel">
+      <div class="heading"><h2>Deliveries</h2><button id="filter">Show dead letters</button></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Delivery ID</th><th>Destination</th><th>Attempts</th><th>Status</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table></div>
+      <footer id="limit"></footer>
+    </section>
+    <section class="panel trace">
+      <div class="heading"><h2>Attempt history</h2></div>
+      <div class="detail">
+        <strong id="selected">Select a delivery</strong>
+        <p class="sub" id="route"></p><ol id="history"></ol>
+        <button id="replay" hidden>Replay delivery ↻</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/console.js"></script>
+</body></html>
