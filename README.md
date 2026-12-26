@@ -1,3 +1,5 @@
+![EventRelay cover with three message stages and a delivery arrow.](.github/assets/project-cover.jpg)
+
 # EventRelay
 
 [![Verify](https://github.com/vignesh28102006/EventRelay/actions/workflows/verify.yml/badge.svg)](https://github.com/vignesh28102006/EventRelay/actions)
